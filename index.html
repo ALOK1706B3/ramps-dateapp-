@@ -352,6 +352,13 @@
       alert("यूज़र को अनलॉक कर दिया गया!");
     }
   };
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
 </script>
+
 </body>
 </html>
