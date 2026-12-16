@@ -8,7 +8,20 @@
   "start_url": "/ramps-dateapp-/",
   "scope": "/ramps-dateapp-/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "window-controls-overlay",
+    "tabbed",
+    "standalone",
+    "minimal-ui"
+  ],
+  "tab_strip": {
+    "home_tab": {
+      "url": "/ramps-dateapp-/"
+    },
+    "new_tab_button": {
+      "url": "/ramps-dateapp-/"
+    }
+  },
   "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#e11d48",
@@ -17,6 +30,54 @@
   "launch_handler": {
     "client_mode": "focus-existing"
   },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "note_taking": {
+    "new_note_url": "/ramps-dateapp-/"
+  },
+  "share_target": {
+    "action": "/ramps-dateapp-/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+ramps",
+      "url": "/ramps-dateapp-/?link=%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/ramps-dateapp-/",
+      "accept": {
+        "image/*": [".png", ".jpg", ".jpeg", ".webp"]
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "name": "Ramps DateApp Quick Chat",
+      "short_name": "Ramps Chat",
+      "description": "प्राइवेट चैट की झलक देखें",
+      "tag": "ramps-chat-widget",
+      "template": "generic",
+      "ms_ac_template": "manifest.json",
+      "data": "manifest.json",
+      "type": "application/json",
+      "icons": [
+        {
+          "src": "icon.png.png",
+          "sizes": "1024x1024",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "icon.png.png",
