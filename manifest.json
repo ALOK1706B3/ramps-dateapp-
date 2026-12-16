@@ -1,0 +1,19 @@
+{
+  "name": "Ramps DateApp",
+  "short_name": "Ramps Date",
+  "description": "End-to-End Encrypted Private Dating Chat App",
+  "start_url": "/ramps-dateapp-/",
+  "scope": "/ramps-dateapp-/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
