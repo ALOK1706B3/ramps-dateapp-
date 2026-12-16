@@ -12,11 +12,11 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
     body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; height: 100vh; height: 100dvh; overflow: hidden; }
     .app { width: 100%; max-width: 480px; background: #1e293b; display: flex; flex-direction: column; height: 100%; }
-    header { background: #e11d48; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; flex-shrink: 0; }
-    header button { background: rgba(0,0,0,0.3); color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
-    .screen { flex: 1; padding: 16px; overflow-y: auto; display: none; flex-direction: column; gap: 12px; min-height: 0; }
+    header { background: #e11d48; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; flex-shrink: 0; gap: 6px; }
+    header button { background: rgba(0,0,0,0.3); color: #fff; border: none; padding: 6px 9px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; }
+    .screen { flex: 1; padding: 12px 14px; overflow-y: auto; display: none; flex-direction: column; gap: 10px; min-height: 0; }
     .screen.active { display: flex; }
-    .btn { padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; }
+    .btn { padding: 11px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; }
     .btn-google { background: #fff; color: #111; }
     .btn-fb { background: #1877f2; color: #fff; }
     .btn-x { background: #000; color: #fff; border: 1px solid #334155; }
@@ -24,24 +24,40 @@
     .btn-phone { background: #10b981; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-success { background: #16a34a; color: #fff; }
-    input { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; width: 100%; }
+    input, select { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; width: 100%; font-size: 14px; }
     .card { background: #0f172a; padding: 12px; border-radius: 10px; border: 1px solid #334155; }
-    .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 0; min-height: 0; }
-    .msg { max-width: 80%; padding: 8px 12px; border-radius: 12px; font-size: 14px; word-wrap: break-word; }
+    .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; min-height: 0; }
+    .msg { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: 14px; word-wrap: break-word; }
     .msg.me { align-self: flex-end; background: #e11d48; }
     .msg.other { align-self: flex-start; background: #334155; }
-    .msg small { display: block; font-size: 10px; opacity: 0.7; margin-top: 4px; }
-    .chat-input { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid #334155; flex-shrink: 0; }
-    .badge { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f59e0b; color: #000; }
+    .msg small { display: block; font-size: 10px; opacity: 0.8; margin-top: 4px; }
+    .chat-input { display: flex; gap: 6px; padding-top: 8px; border-top: 1px solid #334155; flex-shrink: 0; align-items: center; }
+    .icon-btn { background: #334155; color: #fff; border: none; border-radius: 8px; width: 40px; height: 40px; font-size: 18px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .badge { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f59e0b; color: #000; font-weight: bold; }
+
+    /* Photo & Privacy Styles */
+    .chat-img { max-width: 100%; max-height: 220px; border-radius: 8px; display: block; margin-top: 4px; cursor: pointer; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+    .media-pill { background: rgba(15, 23, 42, 0.55); border: 1px dashed rgba(255,255,255,0.45); padding: 10px; border-radius: 8px; text-align: center; cursor: pointer; margin-top: 4px; }
+    .media-pill.expired { opacity: 0.6; cursor: default; border-style: solid; }
+
+    /* Modals */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 999; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { background: #1e293b; border: 1px solid #475569; border-radius: 12px; padding: 16px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; }
+    .secure-stage { position: relative; max-width: 100%; max-height: 75vh; overflow: hidden; border-radius: 10px; user-select: none; -webkit-user-select: none; }
+    .secure-stage img { max-width: 100%; max-height: 75vh; display: block; pointer-events: none; -webkit-touch-callout: none; transition: filter 0.15s; }
+    .secure-stage.shield-blur img { filter: blur(30px) brightness(0.2); }
+    .watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; color: rgba(255,255,255,0.22); font-size: 18px; font-weight: bold; transform: rotate(-25deg); text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 <div class="app">
   <header>
-    <span>❤️ Ramps DateApp</span>
-    <div id="navBtns" style="display:none; gap:6px;">
+    <span style="font-size:15px;">❤️ Ramps DateApp</span>
+    <div id="navBtns" style="display:none; gap:5px; align-items:center;">
       <button id="adminBtn" style="display:none; background:#f59e0b; color:#000;" onclick="showScreen('adminScreen')">Admin</button>
       <button onclick="showScreen('chatScreen')">Chat</button>
+      <button onclick="showScreen('vaultScreen')">🔒 Vault</button>
       <button onclick="logoutUser()">Logout</button>
     </div>
   </header>
@@ -78,12 +94,23 @@
     </div>
     <div class="chat-box" id="chatBox"></div>
     <div class="chat-input">
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden onchange="handleFileSelect(event)" />
+      <input type="file" id="galleryInput" accept="image/*" hidden onchange="handleFileSelect(event)" />
+      <button class="icon-btn" title="कैमरा" onclick="document.getElementById('cameraInput').click()">📷</button>
+      <button class="icon-btn" title="गैलरी" onclick="document.getElementById('galleryInput').click()">🖼️</button>
       <input type="text" id="msgInput" placeholder="मैसेज लिखें..." onkeydown="if(event.key==='Enter') sendMessage()" />
-      <button class="btn btn-phone" style="width:auto; padding:0 16px;" onclick="sendMessage()">Send</button>
+      <button class="btn btn-phone" style="width:auto; padding:0 14px; height:40px; flex-shrink:0;" onclick="sendMessage()">Send</button>
     </div>
   </div>
 
-  <!-- 4. SECRET ADMIN PANEL -->
+  <!-- 4. PRIVATE PHOTO VAULT SCREEN -->
+  <div id="vaultScreen" class="screen">
+    <h3 style="margin:0;">🔒 प्राइवेट फोटो वॉल्ट (Locked Photos)</h3>
+    <p style="font-size:12px; color:#94a3b8; margin:0;">यहाँ सभी PIN-लॉक और परमानेंट लॉक फोटो सुरक्षित रहती हैं। भेजने वाला कभी भी Permanent Lock ON/OFF कर सकता है।</p>
+    <div id="vaultList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+
+  <!-- 5. SECRET ADMIN PANEL -->
   <div id="adminScreen" class="screen">
     <h3 style="margin:0;">🛡️ सीक्रेट एडमिन पैनल</h3>
     <p style="font-size:12px; color:#94a3b8; margin:0;">सिर्फ़ आपके पास Permanent Ban और Master Unlock की परमिशन है।</p>
@@ -91,12 +118,44 @@
   </div>
 </div>
 
+<!-- PHOTO SEND MODAL -->
+<div id="photoSendModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin:0;">📸 फोटो भेजने का तरीका चुनें</h3>
+    <img id="previewImg" style="max-height:190px; width:100%; object-fit:contain; border-radius:8px; background:#0f172a;" />
+    <select id="photoMode" onchange="togglePinBox()">
+      <option value="normal">🖼️ साधारण फोटो (Normal)</option>
+      <option value="viewonce">1️⃣ वन-टाइम फोटो (1 बार देखते ही गायब)</option>
+      <option value="locked">🔒 परमानेंट लॉक / वॉल्ट फोटो (PIN लॉक)</option>
+    </select>
+    <div id="pinBox" style="display:none;">
+      <input type="password" id="photoPinInput" maxlength="6" placeholder="अनलॉक PIN सेट करें (जैसे: 1234)" />
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-danger" onclick="closeSendModal()">रद्द करें</button>
+      <button class="btn btn-phone" id="sendPhotoBtn" onclick="sendSelectedPhoto()">भेजें</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECURE FULLSCREEN PHOTO VIEWER (ANTI-SCREENSHOT SHIELD) -->
+<div id="photoViewerModal" class="modal">
+  <div style="width:100%; max-width:420px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <span id="viewerTitle" style="font-weight:bold; font-size:14px; color:#f59e0b;">🛡️ सुरक्षित व्यूअर</span>
+    <button class="btn btn-danger" style="width:auto; padding:6px 14px;" onclick="closeViewer()">बंद करें ✖</button>
+  </div>
+  <div id="secureStage" class="secure-stage">
+    <img id="viewerImg" src="" />
+    <div id="viewerWatermark" class="watermark"></div>
+  </div>
+  <p id="viewerNote" style="font-size:12px; color:#94a3b8; text-align:center; margin-top:10px;">🛡️ Anti-Screenshot Shield Active • स्क्रीनशॉट न लें</p>
+</div>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, TwitterAuthProvider, GithubAuthProvider, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // आपका Firebase Config
   const firebaseConfig = {
     apiKey: "AIzaSyDKLJEuo524K-BFY3UsPfGLUU8TgYqLsr0",
     authDomain: "ramps-dateapp.firebaseapp.com",
@@ -107,10 +166,7 @@
     measurementId: "G-XN0H0EYRX9"
   };
 
-  // आपका एडमिन Gmail
   const ADMIN_EMAIL = "pkoo69748@gmail.com";
-
-  // गाली फ़िल्टर लिस्ट
   const BAD_WORDS = ["gali1", "gali2", "madarchod", "bhenchod", "chutiya", "bc", "mc", "bsdk", "harami", "kutta", "kamina", "saala", "fuck", "bitch", "asshole"];
 
   const app = initializeApp(firebaseConfig);
@@ -119,8 +175,12 @@
 
   let currentUser = null;
   let currentUserData = null;
+  let pendingImageBase64 = null;
+  let messagesMap = {};
+  let viewOnceTimer = null;
+  let unsubMessages = null;
+  let unsubAdmin = null;
 
-  // सिंपल क्लाइंट-साइड E2EE
   const SECRET_KEY = "RampsDateApp_E2EE_2026";
   function encryptText(text) {
     return btoa(unescape(encodeURIComponent(text.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ SECRET_KEY.charCodeAt(i % SECRET_KEY.length))).join(''))));
@@ -132,12 +192,31 @@
     } catch { return "🔒 [Encrypted Message]"; }
   }
 
+  function escHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  // Anti-Screenshot Shield
+  document.addEventListener("visibilitychange", () => {
+    const stage = document.getElementById("secureStage");
+    if (document.hidden) stage.classList.add("shield-blur");
+    else setTimeout(() => stage.classList.remove("shield-blur"), 400);
+  });
+  window.addEventListener("blur", () => document.getElementById("secureStage").classList.add("shield-blur"));
+  window.addEventListener("focus", () => document.getElementById("secureStage").classList.remove("shield-blur"));
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "PrintScreen") {
+      document.getElementById("secureStage").classList.add("shield-blur");
+      alert("🚫 सुरक्षा चेतावनी: प्राइवेट फोटो का स्क्रीनशॉट लेना मना है!");
+      closeViewer();
+    }
+  });
+
   window.showScreen = (id) => {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
   };
 
-  // 5 लॉगिन फंक्शन
   window.loginWith = async (providerName) => {
     let provider;
     if (providerName === 'google') provider = new GoogleAuthProvider();
@@ -155,16 +234,21 @@
     const phone = document.getElementById('phoneInput').value.trim();
     if (!phone) return alert("सही फ़ोन नंबर डालें (+91 के साथ)");
     try {
-      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+      if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+      }
       const confirmation = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
       const otp = prompt("आपके नंबर पर आया OTP डालें:");
       if (otp) await confirmation.confirm(otp);
     } catch (err) { alert("OTP एरर: " + err.message); }
   };
 
-  window.logoutUser = () => signOut(auth);
+  window.logoutUser = () => {
+    if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+    if (unsubAdmin) { unsubAdmin(); unsubAdmin = null; }
+    signOut(auth);
+  };
 
-  // यूज़र स्टेटस और लॉक चेक करना
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
       currentUser = null;
@@ -191,9 +275,9 @@
       await setDoc(userRef, currentUserData);
     } else {
       currentUserData = snap.data();
+      if (!Array.isArray(currentUserData.blockedUsers)) currentUserData.blockedUsers = [];
     }
 
-    // एडमिन चेक
     if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
       document.getElementById('adminBtn').style.display = 'inline-block';
       loadAdminPanel();
@@ -201,7 +285,6 @@
       document.getElementById('adminBtn').style.display = 'none';
     }
 
-    // बैन / लॉक चेक
     const now = Date.now();
     if (currentUserData.permanentBan) {
       document.getElementById('lockReason').innerText = "आपका अकाउंट एडमिन द्वारा हमेशा के लिए (Permanent Ban) बंद कर दिया गया है।";
@@ -227,7 +310,89 @@
     document.getElementById('abuseStatus').innerText = `Abuse: ${currentUserData.abuseCount}/50 | Strikes: ${currentUserData.strikes}`;
   }
 
-  // मैसेज भेजना + 50-शब्द गाली काउंटर + 2/3/4 दिन लॉक लॉजिक
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX = 720;
+          let w = img.width, h = img.height;
+          if (w > h && w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
+          else if (h >= w && h > MAX) { w = Math.round(w * MAX / h); h = MAX; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.65));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.handleFileSelect = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      pendingImageBase64 = await compressImage(file);
+      document.getElementById('previewImg').src = pendingImageBase64;
+      document.getElementById('photoMode').value = 'normal';
+      document.getElementById('photoPinInput').value = '';
+      togglePinBox();
+      document.getElementById('photoSendModal').classList.add('open');
+    } catch {
+      alert("फोटो लोड करने में समस्या आई। कृपया दूसरी फोटो चुनें।");
+    }
+  };
+
+  window.togglePinBox = () => {
+    const mode = document.getElementById('photoMode').value;
+    document.getElementById('pinBox').style.display = mode === 'locked' ? 'block' : 'none';
+  };
+
+  window.closeSendModal = () => {
+    pendingImageBase64 = null;
+    document.getElementById('photoSendModal').classList.remove('open');
+  };
+
+  window.sendSelectedPhoto = async () => {
+    if (!pendingImageBase64 || !currentUser) return;
+    const mode = document.getElementById('photoMode').value;
+    let pin = "";
+    if (mode === 'locked') {
+      pin = document.getElementById('photoPinInput').value.trim();
+      if (pin.length < 4) return alert("कृपया कम से कम 4 अंकों का PIN डालें।");
+    }
+
+    const btn = document.getElementById('sendPhotoBtn');
+    btn.disabled = true;
+    btn.innerText = "भेजा जा रहा है...";
+
+    try {
+      await addDoc(collection(db, "messages"), {
+        uid: currentUser.uid,
+        name: currentUserData.name,
+        type: mode,
+        imgData: pendingImageBase64,
+        viewedOnce: false,
+        pin: pin ? encryptText(pin) : "",
+        permLocked: false,
+        createdAt: serverTimestamp()
+      });
+      closeSendModal();
+    } catch (err) {
+      alert("फोटो भेजने में एरर: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "भेजें";
+    }
+  };
+
   window.sendMessage = async () => {
     const input = document.getElementById('msgInput');
     let text = input.value.trim();
@@ -251,7 +416,6 @@
       }
 
       const userRef = doc(db, "users", currentUser.uid);
-
       if (currentUserData.abuseCount >= 50) {
         currentUserData.strikes += 1;
         currentUserData.abuseCount = 0;
@@ -283,44 +447,161 @@
     await addDoc(collection(db, "messages"), {
       uid: currentUser.uid,
       name: currentUserData.name,
+      type: "text",
       text: encrypted,
       createdAt: serverTimestamp()
     });
     input.value = "";
   };
 
-  // लाइव चैट लोड करना + ब्लॉक फ़िल्टर
   function listenMessages() {
+    if (unsubMessages) unsubMessages();
     const q = query(collection(db, "messages"), orderBy("createdAt", "asc"));
-    onSnapshot(q, (snapshot) => {
+    unsubMessages = onSnapshot(q, (snapshot) => {
       const box = document.getElementById('chatBox');
+      const vault = document.getElementById('vaultList');
       box.innerHTML = "";
+      vault.innerHTML = "";
+      messagesMap = {};
+      let vaultCount = 0;
+
       snapshot.forEach(docSnap => {
+        const id = docSnap.id;
         const m = docSnap.data();
         if ((currentUserData.blockedUsers || []).includes(m.uid)) return;
+        messagesMap[id] = m;
+
+        const isMe = m.uid === currentUser.uid;
         const div = document.createElement('div');
-        div.className = 'msg ' + (m.uid === currentUser.uid ? 'me' : 'other');
-        div.innerHTML = `<div>${decryptText(m.text)}</div><small>${m.name} ${m.uid !== currentUser.uid ? `<a href="#" style="color:#fda4af;" onclick="blockUser('${m.uid}')">[Block]</a>` : ''}</small>`;
+        div.className = 'msg ' + (isMe ? 'me' : 'other');
+
+        let contentHtml = "";
+        if (!m.type || m.type === "text") {
+          contentHtml = `<div>${escHtml(decryptText(m.text))}</div>`;
+        } else if (m.type === "normal") {
+          contentHtml = `<img class="chat-img" src="${m.imgData}" onclick="openSecurePhoto('${id}')" />`;
+        } else if (m.type === "viewonce") {
+          if (m.viewedOnce || !m.imgData) {
+            contentHtml = `<div class="media-pill expired">🔥 वन-टाइम फोटो देखी जा चुकी है</div>`;
+          } else {
+            contentHtml = `<div class="media-pill" onclick="openViewOnce('${id}')">1️⃣ <strong>वन-टाइम फोटो</strong><br/><span style="font-size:11px;">${isMe ? 'भेजी गई (रिसीवर 1 बार देख सकेगा)' : 'देखने के लिए टैप करें (सिर्फ़ 1 बार)'}</span></div>`;
+          }
+        } else if (m.type === "locked") {
+          const lockLabel = m.permLocked ? "⛔ Permanent Lock ON (बंद है)" : "🔒 PIN लॉक फोटो (खोलने के लिए टैप करें)";
+          contentHtml = `<div class="media-pill" onclick="openLockedPhoto('${id}')"><strong>${lockLabel}</strong></div>`;
+
+          vaultCount++;
+          const vCard = document.createElement('div');
+          vCard.className = 'card';
+          vCard.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong>🔒 ${escHtml(m.name)} की लॉक फोटो</strong><br/>
+                <small style="color:#94a3b8;">स्थिति: ${m.permLocked ? '🔴 Permanent Lock ON' : '🟡 PIN से सुरक्षित'}</small>
+              </div>
+              <button class="btn btn-phone" style="width:auto; padding:6px 12px;" onclick="openLockedPhoto('${id}')">खोलें</button>
+            </div>
+            ${isMe ? `<button class="btn ${m.permLocked ? 'btn-success' : 'btn-danger'}" style="margin-top:8px; padding:7px; font-size:12px;" onclick="togglePermLock('${id}')">${m.permLocked ? '🔓 Permanent Lock हटाएं' : '⛔ Permanent Lock लगाएं'}</button>` : ''}
+          `;
+          vault.appendChild(vCard);
+        }
+
+        div.innerHTML = `${contentHtml}<small>${escHtml(m.name)} ${!isMe ? `<a href="#" style="color:#fda4af;" onclick="blockUser('${m.uid}'); return false;">[Block]</a>` : ''}</small>`;
         box.appendChild(div);
       });
+
+      if (vaultCount === 0) {
+        vault.innerHTML = `<div class="card" style="text-align:center; color:#94a3b8;">अभी वॉल्ट में कोई लॉक फोटो नहीं है। चैट से 📷 या 🖼️ चुनकर "परमानेंट लॉक फोटो" भेजें।</div>`;
+      }
       box.scrollTop = box.scrollHeight;
     });
   }
 
+  function showViewer(imgSrc, titleText, isOneTime = false) {
+    clearInterval(viewOnceTimer);
+    document.getElementById('viewerImg').src = imgSrc;
+    document.getElementById('viewerTitle').innerText = titleText;
+    document.getElementById('viewerWatermark').innerText = `${currentUserData.name}\n${currentUserData.email || 'Private'}`;
+    document.getElementById('secureStage').classList.remove('shield-blur');
+    document.getElementById('photoViewerModal').classList.add('open');
+
+    if (isOneTime) {
+      let sec = 10;
+      document.getElementById('viewerTitle').innerText = `1️⃣ वन-टाइम फोटो (${sec}s)`;
+      viewOnceTimer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          closeViewer();
+        } else {
+          document.getElementById('viewerTitle').innerText = `1️⃣ वन-टाइम फोटो (${sec}s)`;
+        }
+      }, 1000);
+    }
+  }
+
+  window.closeViewer = () => {
+    clearInterval(viewOnceTimer);
+    document.getElementById('viewerImg').src = "";
+    document.getElementById('photoViewerModal').classList.remove('open');
+  };
+
+  window.openSecurePhoto = (id) => {
+    const m = messagesMap[id];
+    if (m && m.imgData) showViewer(m.imgData, "🖼️ सुरक्षित फोटो");
+  };
+
+  window.openViewOnce = async (id) => {
+    const m = messagesMap[id];
+    if (!m || m.viewedOnce || !m.imgData) return alert("यह फोटो अब उपलब्ध नहीं है।");
+    if (m.uid === currentUser.uid) {
+      if (!confirm("यह वन-टाइम फोटो आपने भेजी है। अगर आप इसे अभी खोलेंगे तो यह तुरंत डिलीट हो जाएगी। क्या आप इसे देखना चाहते हैं?")) return;
+    }
+    const tempImg = m.imgData;
+    showViewer(tempImg, "1️⃣ वन-टाइम फोटो (10s)", true);
+    await updateDoc(doc(db, "messages", id), { viewedOnce: true, imgData: "" });
+  };
+
+  window.openLockedPhoto = (id) => {
+    const m = messagesMap[id];
+    if (!m || !m.imgData) return;
+    const isMe = m.uid === currentUser.uid;
+    const isAdmin = currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+    if (m.permLocked && !isMe && !isAdmin) {
+      return alert("⛔ इस फोटो पर भेजने वाले ने Permanent Lock लगा रखा है। जब तक वे अनलॉक नहीं करते, यह नहीं खुलेगी।");
+    }
+    if (isMe) {
+      showViewer(m.imgData, `🔒 आपकी लॉक फोटो (PIN: ${decryptText(m.pin)})`);
+      return;
+    }
+    const entered = prompt("🔒 इस फोटो को देखने के लिए Secret PIN डालें:");
+    if (entered === null) return;
+    if (entered.trim() === decryptText(m.pin)) {
+      showViewer(m.imgData, "🔓 अनलॉक वॉल्ट फोटो");
+    } else {
+      alert("❌ गलत PIN! फोटो नहीं खोली जा सकती।");
+    }
+  };
+
+  window.togglePermLock = async (id) => {
+    const m = messagesMap[id];
+    if (!m) return;
+    await updateDoc(doc(db, "messages", id), { permLocked: !m.permLocked });
+  };
+
   window.blockUser = async (targetUid) => {
     if (!confirm("क्या आप इस यूज़र को ब्लॉक करना चाहते हैं?")) return;
-    if (!currentUserData.blockedUsers) currentUserData.blockedUsers = [];
-    if (!currentUserData.blockedUsers.includes(targetUid)) {
-      currentUserData.blockedUsers.push(targetUid);
-    }
-    await updateDoc(doc(db, "users", currentUser.uid), { blockedUsers: currentUserData.blockedUsers });
+    const list = currentUserData.blockedUsers || [];
+    if (!list.includes(targetUid)) list.push(targetUid);
+    currentUserData.blockedUsers = list;
+    await updateDoc(doc(db, "users", currentUser.uid), { blockedUsers: list });
     alert("यूज़र ब्लॉक हो गया!");
     listenMessages();
   };
 
-  // सीक्रेट एडमिन पैनल
   function loadAdminPanel() {
-    onSnapshot(collection(db, "users"), (snapshot) => {
+    if (unsubAdmin) unsubAdmin();
+    unsubAdmin = onSnapshot(collection(db, "users"), (snapshot) => {
       const list = document.getElementById('adminUsersList');
       list.innerHTML = "";
       snapshot.forEach(docSnap => {
@@ -329,7 +610,7 @@
         const card = document.createElement('div');
         card.className = 'card';
         card.innerHTML = `
-          <strong>${u.name}</strong> <span style="font-size:12px; color:#94a3b8;">(${u.email})</span><br/>
+          <strong>${escHtml(u.name)}</strong> <span style="font-size:12px; color:#94a3b8;">(${escHtml(u.email)})</span><br/>
           <small>Status: ${status} | Abuse: ${u.abuseCount}/50 | Strikes: ${u.strikes}</small>
           <div style="display:flex; gap:8px; margin-top:8px;">
             <button class="btn btn-danger" style="padding:6px;" onclick="adminAction('${u.uid}', 'permBan')">Permanent Ban</button>
