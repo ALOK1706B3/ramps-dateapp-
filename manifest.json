@@ -7,6 +7,11 @@
   "dir": "ltr",
   "start_url": "/ramps-dateapp-/",
   "scope": "/ramps-dateapp-/",
+  "scope_extensions": [
+    {
+      "origin": "https://alok1706b3.github.io"
+    }
+  ],
   "display": "standalone",
   "display_override": [
     "window-controls-overlay",
@@ -26,11 +31,13 @@
   "background_color": "#0f172a",
   "theme_color": "#e11d48",
   "categories": ["social", "lifestyle"],
+  "iarc_rating_id": "e584b701-1c32-4c26-9672-4a81f8498e73",
   "prefer_related_applications": false,
   "related_applications": [
     {
-      "platform": "webapp",
-      "url": "https://alok1706b3.github.io/ramps-dateapp-/manifest.json"
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=io.github.alok1706b3.rampsdateapp",
+      "id": "io.github.alok1706b3.rampsdateapp"
     }
   ],
   "launch_handler": {
@@ -75,13 +82,22 @@
       "ms_ac_template": "manifest.json",
       "data": "manifest.json",
       "type": "application/json",
+      "screenshots": [
+        {
+          "src": "icon.png.png",
+          "sizes": "2048x2048",
+          "label": "Ramps Chat Widget"
+        }
+      ],
       "icons": [
         {
           "src": "icon.png.png",
           "sizes": "2048x2048",
           "type": "image/png"
         }
-      ]
+      ],
+      "auth": false,
+      "update": 86400
     }
   ],
   "icons": [
@@ -104,7 +120,7 @@
       "sizes": "2048x2048",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Ramps DateApp Mobile View"
+      "label": "Ramps DateApp Mobile Chat"
     },
     {
       "src": "icon.png.png",
