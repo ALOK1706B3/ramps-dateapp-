@@ -27,6 +27,12 @@
   "theme_color": "#e11d48",
   "categories": ["social", "lifestyle"],
   "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://alok1706b3.github.io/ramps-dateapp-/manifest.json"
+    }
+  ],
   "launch_handler": {
     "client_mode": "focus-existing"
   },
@@ -90,6 +96,22 @@
       "sizes": "2048x2048",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icon.png.png",
+      "sizes": "2048x2048",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Ramps DateApp Mobile View"
+    },
+    {
+      "src": "icon.png.png",
+      "sizes": "2048x2048",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Ramps DateApp Desktop View"
     }
   ],
   "shortcuts": [
