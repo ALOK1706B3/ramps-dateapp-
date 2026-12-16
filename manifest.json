@@ -1,19 +1,49 @@
 {
+  "id": "/ramps-dateapp-/",
   "name": "Ramps DateApp",
   "short_name": "Ramps Date",
   "description": "End-to-End Encrypted Private Dating Chat App",
+  "lang": "hi",
+  "dir": "ltr",
   "start_url": "/ramps-dateapp-/",
   "scope": "/ramps-dateapp-/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#e11d48",
+  "categories": ["social", "lifestyle"],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "icons": [
     {
       "src": "icon.png.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Chat",
+      "short_name": "Chat",
+      "description": "सीधे प्राइवेट चैट खोलें",
+      "url": "/ramps-dateapp-/",
+      "icons": [
+        {
+          "src": "icon.png.png",
+          "sizes": "1024x1024",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
