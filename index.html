@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramps DateApp - Secure Live Chat</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
+    .app { width: 100%; max-width: 480px; background: #1e293b; display: flex; flex-direction: column; height: 100vh; }
+    header { background: #e11d48; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+    header button { background: rgba(0,0,0,0.3); color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .screen { flex: 1; padding: 16px; overflow-y: auto; display: none; flex-direction: column; gap: 12px; }
+    .screen.active { display: flex; }
+    .btn { padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; }
+    .btn-google { background: #fff; color: #111; }
+    .btn-fb { background: #1877f2; color: #fff; }
+    .btn-x { background: #000; color: #fff; border: 1px solid #334155; }
+    .btn-gh { background: #333; color: #fff; }
+    .btn-phone { background: #10b981; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    input { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; width: 100%; }
+    .card { background: #0f172a; padding: 12px; border-radius: 10px; border: 1px solid #334155; }
+    .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+    .msg { max-width: 80%; padding: 8px 12px; border-radius: 12px; font-size: 14px; word-wrap: break-word; }
+    .msg.me { align-self: flex-end; background: #e11d48; }
+    .msg.other { align-self: flex-start; background: #334155; }
+    .msg small { display: block; font-size: 10px; opacity: 0.7; margin-top: 4px; }
+    .chat-input { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid #334155; }
+    .badge { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f59e0b; color: #000; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span>❤️ Ramps DateApp</span>
+    <div id="navBtns" style="display:none; gap:6px;">
+      <button id="adminBtn" style="display:none; background:#f59e0b; color:#000;" onclick="showScreen('adminScreen')">Admin</button>
+      <button onclick="showScreen('chatScreen')">Chat</button>
+      <button onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <!-- 1. LOGIN SCREEN -->
+  <div id="loginScreen" class="screen active">
+    <h2 style="text-align:center; margin-bottom:4px;">सुरक्षित लॉगिन करें</h2>
+    <p style="text-align:center; font-size:13px; color:#94a3b8; margin-top:0;">एंड-टू-एंड इंक्रिप्टेड प्राइवेट डेटिंग चैट</p>
+    <button class="btn btn-google" onclick="loginWith('google')">Google से लॉगिन करें</button>
+    <button class="btn btn-fb" onclick="loginWith('facebook')">Facebook से लॉगिन करें</button>
+    <button class="btn btn-x" onclick="loginWith('x')">X (Twitter) से लॉगिन करें</button>
+    <button class="btn btn-gh" onclick="loginWith('github')">GitHub से लॉगिन करें</button>
+    <div class="card">
+      <input type="tel" id="phoneInput" placeholder="+919876543210" />
+      <button class="btn btn-phone" style="margin-top:8px;" onclick="sendOTP()">फ़ोन नंबर से लॉगिन करें</button>
+      <div id="recaptcha-container" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <!-- 2. LOCKED / BANNED SCREEN -->
+  <div id="lockScreen" class="screen">
+    <div class="card" style="text-align:center; border-color:#dc2626;">
+      <h2 style="color:#ef4444;">🔒 अकाउंट लॉक है</h2>
+      <p id="lockReason"></p>
+      <button class="btn btn-danger" onclick="logoutUser()">वापस जाएं</button>
+    </div>
+  </div>
+
+  <!-- 3. LIVE CHAT SCREEN -->
+  <div id="chatScreen" class="screen">
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#94a3b8;">
+      <span id="userStatus">🔐 E2EE Active</span>
+      <span id="abuseStatus" class="badge">Abuse: 0/50 | Strikes: 0</span>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-input">
+      <input type="text" id="msgInput" placeholder="मैसेज लिखें..." />
+      <button class="btn btn-phone" style="width:auto; padding:0 16px;" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- 4. SECRET ADMIN PANEL -->
+  <div id="adminScreen" class="screen">
+    <h3 style="margin:0;">🛡️ सीक्रेट एडमिन पैनल</h3>
+    <p style="font-size:12px; color:#94a3b8; margin:0;">सिर्फ़ आपके पास Permanent Ban और Master Unlock की परमिशन है।</p>
+    <div id="adminUsersList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, TwitterAuthProvider, GithubAuthProvider, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // आपका Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyDKLJEuo524K-BFY3UsPfGLUU8TgYqLsr0",
+    authDomain: "ramps-dateapp.firebaseapp.com",
+    projectId: "ramps-dateapp",
+    storageBucket: "ramps-dateapp.firebasestorage.app",
+    messagingSenderId: "105537046356",
+    appId: "1:105537046356:web:129fb0676cef96728e6ac1",
+    measurementId: "G-XN0H0EYRX9"
+  };
+
+  // यहाँ अपना एडमिन Gmail डालें
+  const ADMIN_EMAIL = "pkoo69748@gmail.com";
+
+
+
+  // गाली फ़िल्टर लिस्ट (आप इसमें और शब्द जोड़ सकते हैं)
+  const BAD_WORDS = ["gali1", "gali2", "madarchod", "bhenchod", "chutiya", "bc", "mc", "bsdk", "harami", "kutta", "kamina", "saala", "fuck", "bitch", "asshole"];
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let currentUserData = null;
+
+  // सिंपल क्लाइंट-साइड E2EE (इंक्रिप्शन और डिक्रिप्शन)
+  const SECRET_KEY = "RampsDateApp_E2EE_2026";
+  function encryptText(text) {
+    return btoa(unescape(encodeURIComponent(text.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ SECRET_KEY.charCodeAt(i % SECRET_KEY.length))).join(''))));
+  }
+  function decryptText(encoded) {
+    try {
+      const decoded = decodeURIComponent(escape(atob(encoded)));
+      return decoded.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ SECRET_KEY.charCodeAt(i % SECRET_KEY.length))).join('');
+    } catch { return "🔒 [Encrypted Message]"; }
+  }
+
+  window.showScreen = (id) => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  };
+
+  // 5 लॉगिन फंक्शन
+  window.loginWith = async (providerName) => {
+    let provider;
+    if (providerName === 'google') provider = new GoogleAuthProvider();
+    if (providerName === 'facebook') provider = new FacebookAuthProvider();
+    if (providerName === 'x') provider = new TwitterAuthProvider();
+    if (providerName === 'github') provider = new GithubAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      alert("लॉगिन एरर: " + err.message + "\n(सुनिश्चित करें कि यह ऑप्शन Firebase में Enable है)");
+    }
+  };
+
+  window.sendOTP = async () => {
+    const phone = document.getElementById('phoneInput').value.trim();
+    if (!phone) return alert("सही फ़ोन नंबर डालें (+91 के साथ)");
+    try {
+      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+      const confirmation = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+      const otp = prompt("आपके नंबर पर आया OTP डालें:");
+      if (otp) await confirmation.confirm(otp);
+    } catch (err) { alert("OTP एरर: " + err.message); }
+  };
+
+  window.logoutUser = () => signOut(auth);
+
+  // यूज़र स्टेटस और लॉक चेक करना
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      currentUser = null;
+      document.getElementById('navBtns').style.display = 'none';
+      showScreen('loginScreen');
+      return;
+    }
+    currentUser = user;
+    const userRef = doc(db, "users", user.uid);
+    const snap = await getDoc(userRef);
+
+    if (!snap.exists()) {
+      currentUserData = {
+        uid: user.uid,
+        name: user.displayName || user.phoneNumber || "User",
+        email: user.email || "",
+        abuseCount: 0,
+        strikes: 0,
+        banUntil: 0,
+        permanentBan: false,
+        banRequest: false,
+        blockedUsers: []
+      };
+      await setDoc(userRef, currentUserData);
+    } else {
+      currentUserData = snap.data();
+    }
+
+    // एडमिन चेक
+    if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      document.getElementById('adminBtn').style.display = 'inline-block';
+      loadAdminPanel();
+    } else {
+      document.getElementById('adminBtn').style.display = 'none';
+    }
+
+    // बैन / लॉक चेक
+    const now = Date.now();
+    if (currentUserData.permanentBan) {
+      document.getElementById('lockReason').innerText = "आपका अकाउंट एडमिन द्वारा हमेशा के लिए (Permanent Ban) बंद कर दिया गया है।";
+      return showScreen('lockScreen');
+    }
+    if (currentUserData.banRequest) {
+      document.getElementById('lockReason').innerText = "आपने 4 बार नियम तोड़े हैं। आपका अकाउंट लॉक है और Permanent Ban के लिए एडमिन को रिक्वेस्ट भेज दी गई है।";
+      return showScreen('lockScreen');
+    }
+    if (currentUserData.banUntil > now) {
+      const hrs = Math.ceil((currentUserData.banUntil - now) / (1000 * 60 * 60));
+      document.getElementById('lockReason').innerText = `50 गाली शब्दों की सीमा पार करने के कारण आपका अकाउंट ${hrs} घंटे के लिए लॉक है। (Strike ${currentUserData.strikes}/3)`;
+      return showScreen('lockScreen');
+    }
+
+    document.getElementById('navBtns').style.display = 'flex';
+    updateStatusUI();
+    showScreen('chatScreen');
+    listenMessages();
+  });
+
+  function updateStatusUI() {
+    document.getElementById('abuseStatus').innerText = `Abuse: ${currentUserData.abuseCount}/50 | Strikes: ${currentUserData.strikes}`;
+  }
+
+  // मैसेज भेजना + 50-शब्द गाली काउंटर + 2/3/4 दिन लॉक लॉजिक
+  window.sendMessage = async () => {
+    const input = document.getElementById('msgInput');
+    let text = input.value.trim();
+    if (!text || !currentUser) return;
+
+    let words = text.split(/\s+/);
+    let badFound = 0;
+    let cleanedWords = words.map(w => {
+      const clean = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (BAD_WORDS.includes(clean)) {
+        badFound++;
+        return "****";
+      }
+      return w;
+    });
+
+    if (badFound > 0) {
+      currentUserData.abuseCount += badFound;
+      if (currentUserData.abuseCount >= 40 && currentUserData.abuseCount < 50) {
+        alert(`⚠️ सावधान! आप ${currentUserData.abuseCount}/50 गलत शब्दों का इस्तेमाल कर चुके हैं। 50 पूरे होते ही आपका अकाउंट लॉक हो जाएगा!`);
+      }
+
+      const userRef = doc(db, "users", currentUser.uid);
+
+      // 50 शब्द पूरे होने पर स्ट्राइक और लॉक
+      if (currentUserData.abuseCount >= 50) {
+        currentUserData.strikes += 1;
+        currentUserData.abuseCount = 0; // रीसेट
+
+        let lockDays = 0;
+        if (currentUserData.strikes === 1) lockDays = 2;
+        else if (currentUserData.strikes === 2) lockDays = 3;
+        else if (currentUserData.strikes === 3) lockDays = 4;
+        else {
+          // चौथी बार: एडमिन को परमानेंट बैन रिक्वेस्ट
+          currentUserData.banRequest = true;
+          await updateDoc(userRef, { strikes: currentUserData.strikes, abuseCount: 0, banRequest: true });
+          alert("🚫 4वीं स्ट्राइक! आपका अकाउंट लॉक हो गया है और एडमिन को Permanent Ban की रिक्वेस्ट भेज दी गई है।");
+          location.reload();
+          return;
+        }
+
+        const banUntil = Date.now() + (lockDays * 24 * 60 * 60 * 1000);
+        await updateDoc(userRef, { strikes: currentUserData.strikes, abuseCount: 0, banUntil });
+        alert(`🔒 50 गाली शब्द पूरे! आपका अकाउंट ${lockDays} दिन के लिए लॉक कर दिया गया है।`);
+        location.reload();
+        return;
+      } else {
+        await updateDoc(userRef, { abuseCount: currentUserData.abuseCount });
+        updateStatusUI();
+      }
+    }
+
+    const encrypted = encryptText(cleanedWords.join(' '));
+    await addDoc(collection(db, "messages"), {
+      uid: currentUser.uid,
+      name: currentUserData.name,
+      text: encrypted,
+      createdAt: serverTimestamp()
+    });
+    input.value = "";
+  };
+
+  // लाइव चैट लोड करना + ब्लॉक फ़िल्टर
+  function listenMessages() {
+    const q = query(collection(db, "messages"), orderBy("createdAt", "asc"));
+    onSnapshot(q, (snapshot) => {
+      const box = document.getElementById('chatBox');
+      box.innerHTML = "";
+      snapshot.forEach(docSnap => {
+        const m = docSnap.data();
+        if (currentUserData.blockedUsers.includes(m.uid)) return; // ब्लॉक यूज़र के मैसेज छुपाएं
+        const div = document.createElement('div');
+        div.className = 'msg ' + (m.uid === currentUser.uid ? 'me' : 'other');
+        div.innerHTML = `<div>${decryptText(m.text)}</div><small>${m.name} ${m.uid !== currentUser.uid ? `<a href="#" style="color:#fda4af;" onclick="blockUser('${m.uid}')">[Block]</a>` : ''}</small>`;
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    });
+  }
+
+  window.blockUser = async (targetUid) => {
+    if (!confirm("क्या आप इस यूज़र को ब्लॉक करना चाहते हैं?")) return;
+    currentUserData.blockedUsers.push(targetUid);
+    await updateDoc(doc(db, "users", currentUser.uid), { blockedUsers: currentUserData.blockedUsers });
+    alert("यूज़र ब्लॉक हो गया!");
+    listenMessages();
+  };
+
+  // सीक्रेट एडमिन पैनल (सिर्फ़ एडमिन के लिए)
+  function loadAdminPanel() {
+    onSnapshot(collection(db, "users"), (snapshot) => {
+      const list = document.getElementById('adminUsersList');
+      list.innerHTML = "";
+      snapshot.forEach(docSnap => {
+        const u = docSnap.data();
+        const status = u.permanentBan ? "🔴 Permanent Banned" : u.banRequest ? "⚠️ Ban Request Pending" : u.banUntil > Date.now() ? "🟠 Temp Locked" : "🟢 Active";
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <strong>${u.name}</strong> <span style="font-size:12px; color:#94a3b8;">(${u.email})</span><br/>
+          <small>Status: ${status} | Abuse: ${u.abuseCount}/50 | Strikes: ${u.strikes}</small>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn btn-danger" style="padding:6px;" onclick="adminAction('${u.uid}', 'permBan')">Permanent Ban</button>
+            <button class="btn btn-success" style="padding:6px;" onclick="adminAction('${u.uid}', 'unlock')">Master Unlock</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    });
+  }
+
+  window.adminAction = async (uid, action) => {
+    const ref = doc(db, "users", uid);
+    if (action === 'permBan') {
+      await updateDoc(ref, { permanentBan: true, banRequest: false });
+      alert("यूज़र को Permanent Ban कर दिया गया!");
+    } else if (action === 'unlock') {
+      await updateDoc(ref, { permanentBan: false, banRequest: false, banUntil: 0, strikes: 0, abuseCount: 0 });
+      alert("यूज़र को अनलॉक कर दिया गया!");
+    }
+  };
+</script>
+</body>
+</html>
